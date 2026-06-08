@@ -288,35 +288,15 @@
                 alert('Ваш кошик порожній');
                 return;
             }
-            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            let message = `📦 НОВЕ ЗАМОВЛЕННЯ\n\nІм'я: ${name}\nEmail: ${email}\nТелефон: ${phone}\n\nТОВАРИ:\n`;
-            cart.forEach(item => {
-                message += `- ${item.name}: ${item.price}₴ × ${item.quantity}\n`;
-            });
-            message += `\nВСЬОГО: ${total}₴`;
-            const botToken = '8472146001:AAGxDqMop6R7IeyoTW3cltzQJ4AM6124Kbs';
-            const chatId = '-5025583012';
-            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
-            
-            fetch(url)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.ok) {
-                        cart = [];
-                        saveCart();
-                        updateCartUI();
-                        document.getElementById('cartModal').classList.remove('active');
-                        document.getElementById('userName').value = '';
-                        document.getElementById('userEmail').value = '';
-                        document.getElementById('userPhone').value = '';
-                        window.location.href = 'thanks.html';
-                    } else {
-                        alert(`Помилка: ${data.description || 'Невідома помилка'}`);
-                    }
-                })
-                .catch(error => {
-                    alert('Помилка підключення. Спробуйте ще раз.');
-                });
+
+            cart = [];
+            saveCart();
+            updateCartUI();
+            document.getElementById('cartModal').classList.remove('active');
+            document.getElementById('userName').value = '';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('userPhone').value = '';
+            window.location.href = 'thanks.html';
         }
 
         function showNotification(message) {
