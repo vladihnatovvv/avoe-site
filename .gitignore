@@ -1,0 +1,6 @@
+.DS_Store
+*.zip
+cards/**/*.jpg
+cards/**/*.JPG
+cards/**/*.jpeg
+cards/**/*.png

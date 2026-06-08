@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дякуємо за замовлення — AVOE</title>
+    <link href="css/styles.css" type="text/css" rel="stylesheet">
+    
+    <style>
+        .thanks-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: var(--spacing);
+            text-align: center;
+        }
+
+        .thanks-content {
+            max-width: 600px;
+        }
+
+        .thanks-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .thanks-content h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .thanks-content p {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .thanks-info {
+            background: var(--light-bg);
+            padding: 32px;
+            border-radius: 12px;
+            margin: 32px 0;
+            text-align: left;
+        }
+
+        .thanks-info h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .thanks-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .thanks-info li {
+            padding: 8px 0;
+            color: var(--accent);
+        }
+
+        .thanks-info li:before {
+            content: "✓ ";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .thanks-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+        }
+
+        @media (max-width: 768px) {
+            .thanks-container {
+                min-height: auto;
+                padding: 40px var(--spacing);
+            }
+
+            .thanks-icon {
+                font-size: 60px;
+                margin-bottom: 16px;
+            }
+
+            .thanks-content h1 {
+                font-size: 32px;
+            }
+
+            .thanks-content p {
+                font-size: 16px;
+            }
+
+            .thanks-info {
+                padding: 20px;
+            }
+
+            .thanks-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+        <!-- Meta Pixel Code -->
+<script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1242945367368778');
+    fbq('track', 'PageView');
+    fbq('track', 'Lead');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1242945367368778&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="header-inner">
+                <a href="index.html" class="logo" style="text-decoration: none;">
+                    <div class="logo-container">
+                        <div class="logo-mark">A</div>
+                        <span class="logo-text">AVOE</span>
+                    </div>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html#shop" class="nav-link">Магазин</a>
+                    <a href="index.html#about" class="nav-link">Про нас</a>
+                    <a href="index.html#faq" class="nav-link">Питання</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="cart-btn" id="cartBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="burger-menu" id="burgerMenu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <nav class="mobile-menu" id="mobileMenu">
+                <a href="index.html#shop" class="mobile-nav-link" onclick="closeMobileMenu()">Магазин</a>
+                <a href="index.html#about" class="mobile-nav-link" onclick="closeMobileMenu()">Про нас</a>
+                <a href="index.html#faq" class="mobile-nav-link" onclick="closeMobileMenu()">Питання</a>
+            </nav>
+        </header>
+        <main class="main">
+            <div class="thanks-container">
+            <div class="thanks-content">
+                <div class="thanks-icon">✓</div>
+                <h1>Дякуємо за замовлення!</h1>
+                <p>Ваша заявка успішно розміщена та отримана нашою командою.</p>
+
+                <div class="thanks-info">
+                    <h3>Наступні кроки:</h3>
+                    <ul>
+                        <li>Ми зв'яжемося з вами протягом 2-3 годин</li>
+                        <li>Уточнимо вартість доставки та способ оплати</li>
+                        <li>Відправимо ваше замовлення протягом 1-3 днів</li>
+                        <li>Ви отримаєте трек-номер для відстеження посилки</li>
+                    </ul>
+                </div>
+
+                <p><strong>Контакти для зв'язку:</strong></p>
+                <p>📞 +380752490029</p>
+                <p>📧 avoe.online@gmail.com</p>
+
+                <div class="thanks-buttons">
+                    <a href="index.html" class="btn-primary">На головну сторінку</a>
+                    <a href="index.html#shop" class="btn-secondary">Переглянути більше сумок</a>
+                </div>
+            </div>
+        </div>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <h4>AVOE</h4>
+                        <p>Преміум сумки для тих, хто цінує якість та стиль</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Швидкі посилання</h4>
+                        <ul>
+                            <li><a href="#" onclick="alert('Про AVOE: Магазин преміум сумок')">Про нас</a></li>
+                            <li><a href="#" onclick="alert('Звяжіться з нами: +380752490029')">Контакти</a></li>
+                            <li><a href="index.html#shop">Усі товари</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Зв'яжіться з нами</h4>
+                        <p>📞 +380752490029</p>
+                        <p>📧 avoe.online@gmail.com</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 AVOE. Всі права захищені.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ваш кошик</h2>
+                <button class="modal-close" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="summary-total">
+                    <span>Всього:</span>
+                    <span id="totalPrice">0 ₴</span>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <input type="text" id="userName" placeholder="Повне ім'я" class="input-field">
+                <input type="email" id="userEmail" placeholder="Email" class="input-field">
+                <input type="tel" id="userPhone" placeholder="Телефон" class="input-field">
+                <button class="btn-checkout" id="sendToTelegram">Оформити замовлення</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function setupBurgerMenu() {
+            const burgerMenu = document.getElementById('burgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            burgerMenu.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('active');
+                burgerMenu.classList.toggle('active');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.contains(e.target) && !burgerMenu.contains(e.target)) {
+                    mobileMenu.classList.remove('active');
+                    burgerMenu.classList.remove('active');
+                }
+            });
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const burgerMenu = document.getElementById('burgerMenu');
+            mobileMenu.classList.remove('active');
+            burgerMenu.classList.remove('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupBurgerMenu();
+        });
+    </script>
+</body>
+
+</html>
